@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valencia · Travel Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,400;1,700&family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream:#E8DDD0; --sand:#D4C4B0; --rust:#8B3A2A; --brown:#4A2E1A;
+    --olive:#5C6B3A; --taupe:#7A6654; --dark:#2A1A0E; --warm-white:#FAF6F0;
+    --blue:#2C7DA0; --gold:#9C7A2E;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body {
+    background-color:var(--cream); color:var(--dark);
+    font-family:'Libre Baskerville',Georgia,serif; font-size:13px; line-height:1.7;
+    max-width:1100px; margin:0 auto; padding:0 48px 60px;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23noise)' opacity='0.035'/%3E%3C/svg%3E");
+  }
+  a.map-link { display:inline-flex; align-items:center; gap:4px; font-size:10px; color:var(--taupe); font-style:italic; text-decoration:none; }
+  a.map-link:hover { color:var(--rust); text-decoration:underline; }
+  .cover { text-align:center; padding:48px 0 36px; border-bottom:1.5px solid var(--sand); margin-bottom:8px; }
+  .cover-eyebrow { font-size:10px; letter-spacing:5px; text-transform:uppercase; color:var(--taupe); margin-bottom:16px; }
+  .cover-title { font-family:'Playfair Display',serif; font-size:clamp(56px,10vw,88px); font-weight:900; color:var(--rust); line-height:0.92; text-transform:uppercase; letter-spacing:-1px; margin-bottom:20px; }
+  .cover-title span { display:block; font-style:italic; font-size:clamp(32px,6vw,52px); font-weight:700; color:var(--brown); letter-spacing:0; margin-top:4px; }
+  .cover-tagline { font-family:'IM Fell English',serif; font-style:italic; font-size:15px; color:var(--taupe); margin-bottom:6px; }
+  .cover-sub { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--taupe); }
+  .botanical { display:inline-block; opacity:0.55; margin:0 12px; vertical-align:middle; }
+  .section-block { margin-top:48px; margin-bottom:18px; }
+  .section-label { font-size:9px; letter-spacing:5px; text-transform:uppercase; color:var(--taupe); margin-bottom:6px; }
+  .section-title { font-family:'Playfair Display',serif; font-size:clamp(34px,7vw,58px); font-weight:900; text-transform:uppercase; color:var(--rust); line-height:0.9; letter-spacing:-0.5px; }
+  .section-title em { font-style:italic; font-weight:700; color:var(--brown); font-size:0.7em; display:block; }
+  .divider-line { border:none; border-top:1px solid var(--sand); margin:10px 0 18px; }
+  .subcat { font-size:9px; letter-spacing:3px; text-transform:uppercase; color:var(--taupe); margin:20px 0 10px; padding-bottom:3px; border-bottom:1px solid var(--sand); }
+  .town-header { display:flex; align-items:center; gap:12px; margin:24px 0 12px; }
+  .town-name { font-family:'Playfair Display',serif; font-size:20px; font-weight:700; font-style:italic; color:var(--brown); white-space:nowrap; }
+  .town-line { flex:1; height:1px; background:var(--sand); }
+  .resto-grid { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:4px; }
+  .card-compact { background:var(--warm-white); border:1px solid var(--sand); padding:11px 14px; position:relative; }
+  .card-compact::before { content:''; position:absolute; left:0; top:0; bottom:0; width:3px; background:var(--rust); }
+  .card-compact-gold::before { background:var(--gold); }
+  .card-compact-blue::before { background:var(--blue); }
+  .card-compact-bar::before { background:var(--olive); }
+  .card-compact-name { font-family:'Playfair Display',serif; font-size:13px; font-weight:700; color:var(--brown); margin-bottom:2px; }
+  .card-compact-price { font-size:10px; font-weight:700; color:var(--rust); }
+  .card-compact-tag { font-size:8.5px; letter-spacing:1.5px; text-transform:uppercase; color:var(--taupe); margin-bottom:5px; line-height:1.4; }
+  .info-box { background:rgba(92,107,58,0.07); border-left:3px solid var(--olive); padding:12px 16px; margin:12px 0; font-size:12px; color:var(--dark); line-height:1.65; }
+  .info-box strong { color:var(--brown); }
+  .note-box { background:rgba(140,58,42,0.06); border-left:3px solid var(--rust); padding:9px 13px; margin:12px 0; font-size:11px; font-style:italic; color:var(--taupe); line-height:1.6; }
+  .visita-item { display:grid; grid-template-columns:3px 1fr; gap:0 14px; margin-bottom:12px; }
+  .visita-stripe { background:var(--rust); border-radius:2px; }
+  .visita-name { font-family:'Playfair Display',serif; font-size:14px; font-weight:700; color:var(--brown); margin-bottom:1px; }
+  .visita-tag { font-size:8.5px; letter-spacing:2px; text-transform:uppercase; color:var(--taupe); margin-bottom:3px; }
+  .visita-desc { font-size:11.5px; line-height:1.55; color:var(--dark); margin-bottom:4px; }
+  .visita-sep { border:none; border-top:1px solid var(--sand); margin:12px 0; }
+  .pull-quote { font-family:'Playfair Display',serif; font-style:italic; font-size:16px; color:var(--rust); text-align:center; padding:20px 40px; border-top:1px solid var(--sand); border-bottom:1px solid var(--sand); margin:30px 0; line-height:1.4; }
+  .pull-quote span { display:block; font-family:'Libre Baskerville',serif; font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--taupe); font-style:normal; margin-top:8px; }
+  .footer { text-align:center; padding:32px 0 20px; margin-top:48px; border-top:1.5px solid var(--sand); }
+  .footer-title { font-family:'Playfair Display',serif; font-size:26px; font-weight:900; font-style:italic; color:var(--rust); margin-bottom:6px; }
+  .footer-sub { font-size:9px; letter-spacing:4px; text-transform:uppercase; color:var(--taupe); }
+  @media print { body { max-width:100%; padding:0 20px; } }
+</style>
+</head>
+<body>
+
+<svg style="display:none"><symbol id="pin" viewBox="0 0 10 13"><path d="M5 0C2.24 0 0 2.24 0 5c0 3.75 5 8 5 8s5-4.25 5-8c0-2.76-2.24-5-5-5zm0 6.5A1.5 1.5 0 1 1 5 3.5a1.5 1.5 0 0 1 0 3z" fill="currentColor"/></symbol></svg>
+
+<!-- COVER -->
+<div class="cover">
+  <p class="cover-eyebrow">Comunitat Valenciana · Spain</p>
+  <h1 class="cover-title">Valencia.<span>La ciudad.</span></h1>
+  <p class="cover-tagline">
+    <svg class="botanical" width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M14 3C14 3 8 10 8 16C8 20 11 24 14 25C17 24 20 20 20 16C20 10 14 3 14 3Z" stroke="#7A6654" stroke-width="1" fill="none"/><path d="M14 8L14 25" stroke="#7A6654" stroke-width="0.8"/><path d="M11 14C11 14 8 12 6 14" stroke="#7A6654" stroke-width="0.8" fill="none"/><path d="M17 12C17 12 20 10 22 12" stroke="#7A6654" stroke-width="0.8" fill="none"/></svg>
+    Paella · Esmorsar · Cocktails · Things to do
+    <svg class="botanical" width="26" height="26" viewBox="0 0 28 28" fill="none"><path d="M14 3C14 3 8 10 8 16C8 20 11 24 14 25C17 24 20 20 20 16C20 10 14 3 14 3Z" stroke="#7A6654" stroke-width="1" fill="none"/><path d="M14 8L14 25" stroke="#7A6654" stroke-width="0.8"/><path d="M11 14C11 14 8 12 6 14" stroke="#7A6654" stroke-width="0.8" fill="none"/><path d="M17 12C17 12 20 10 22 12" stroke="#7A6654" stroke-width="0.8" fill="none"/></svg>
+  </p>
+  <p class="cover-sub">Old Town · Ruzafa · El Cabanyal · La Albufera</p>
+</div>
+
+<!-- ══ ESMORSAR ═══════════════════════════════════════════════════ -->
+<div class="section-block">
+  <p class="section-label">Section one</p>
+  <h2 class="section-title">Esmorsar —<em>the Valencian brunch.</em></h2>
+  <hr class="divider-line">
+</div>
+
+<div class="info-box">
+  <strong>What is esmorsar?</strong> Valencia's answer to brunch — but far more honest. Between 10h and 12h, locals sit down for a thick sandwich toasted on a plancha, filled with pork loin, chorizo or tortilla, paired with a black coffee or a <em>cremaet</em> (warm rum and coffee with lemon zest).
+</div>
+
+<p class="subcat">The best esmorsar spots</p>
+<div class="resto-grid">
+
+  <div class="card-compact">
+    <p class="card-compact-name">Bar Ricardo</p>
+    <p class="card-compact-price">4–8 €</p>
+    <p class="card-compact-tag">Traditional bar · Extramurs · Open daily</p>
+    <a class="map-link" href="https://maps.app.goo.gl/dfWiN73mTVQYm7c47" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">Bar La Pilareta</p>
+    <p class="card-compact-price">3–6 €</p>
+    <p class="card-compact-tag">Historic bar · Calle Moro Zeit · Old town · Every day</p>
+    <a class="map-link" href="https://maps.app.goo.gl/V4VS6wCSPro9LDAc8" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">Bar Cremaet</p>
+    <p class="card-compact-price">3–7 €</p>
+    <p class="card-compact-tag">Traditional esmorsar · Open daily</p>
+    <a class="map-link" href="https://maps.app.goo.gl/TWpcJab26uQ2G6WQ9" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">La Pergola</p>
+    <p class="card-compact-price">3–7 €</p>
+    <p class="card-compact-tag">Classic bar · Open daily</p>
+    <a class="map-link" href="https://maps.app.goo.gl/8qA7u9NghjkBwowP9" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">Casa Baldo</p>
+    <p class="card-compact-price">3–7 €</p>
+    <p class="card-compact-tag">Traditional bar · Open daily</p>
+    <a class="map-link" href="https://maps.app.goo.gl/FpvcCnXgWaxgu7pm7" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">La Pascuala</p>
+    <p class="card-compact-price">3–7 €</p>
+    <p class="card-compact-tag">Traditional bar · Open daily</p>
+    <a class="map-link" href="https://maps.app.goo.gl/Wmdogth48NSmNaC76" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+<!-- ══ PAELLA ══════════════════════════════════════════════════════ -->
+<div class="section-block">
+  <p class="section-label">Section two</p>
+  <h2 class="section-title">Where to eat<em>paella.</em></h2>
+  <hr class="divider-line">
+  <p style="font-size:11px;color:var(--taupe);font-style:italic;">Always book ahead — paella is cooked to order. Prices per person, drinks not included.</p>
+</div>
+
+<p class="subcat">In the city</p>
+<div class="resto-grid">
+
+  <div class="card-compact">
+    <p class="card-compact-name">La Flama</p>
+    <p class="card-compact-price">35–55 €</p>
+    <p class="card-compact-tag">Rice · Fine dining · Lunch &amp; dinner · Closed Sun</p>
+    <a class="map-link" href="https://maps.app.goo.gl/BcHaRmTw9mwCFFbm8" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">Casa Montaña</p>
+    <p class="card-compact-price">30–50 €</p>
+    <p class="card-compact-tag">Bodega · Rice &amp; tapas · El Cabanyal · Lunch &amp; dinner</p>
+    <a class="map-link" href="https://maps.app.goo.gl/Wotzz4U2n5JhDsCs9" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">La Oveja Blanca</p>
+    <p class="card-compact-price">25–40 €</p>
+    <p class="card-compact-tag">Rice · Modern Valencian · Lunch only</p>
+    <a class="map-link" href="https://maps.app.goo.gl/HZDgagPegpoqnj9w6" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">El Racó de la Paella</p>
+    <p class="card-compact-price">20–35 €</p>
+    <p class="card-compact-tag">Traditional rice · Campanar · Lunch only · Closed Mon</p>
+    <a class="map-link" href="https://maps.app.goo.gl/HZ6K5iBRPS6UWr7z5" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">L'Alqueria del Pou</p>
+    <p class="card-compact-price">20–35 €</p>
+    <p class="card-compact-tag">Rice · Local favourite · Lunch only · Closed Sun</p>
+    <a class="map-link" href="https://maps.app.goo.gl/xTyonxdftqmv9jZo8" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">Alqueria El Brosquil</p>
+    <p class="card-compact-price">25–40 €</p>
+    <p class="card-compact-tag">Traditional paella · Outside city · Lunch only</p>
+    <a class="map-link" href="https://maps.app.goo.gl/wLXDSRTmjiDt2e8R8" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">Barraca Toni Montoliu</p>
+    <p class="card-compact-price">25–40 €</p>
+    <p class="card-compact-tag">Wood-fire paella · Outside city · Wed–Sun from 14h</p>
+    <a class="map-link" href="https://maps.app.goo.gl/BuBs5yGkbX8R9k9CA" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+<p class="subcat">In El Palmar · La Albufera</p>
+<div class="note-box">El Palmar is the village inside the Albufera natural park, 20 minutes south of Valencia — where Valencian paella was born. Getting there: taxi (~20 €), car, or bus line 25 from the city centre.</div>
+
+<div class="resto-grid">
+
+  <div class="card-compact">
+    <p class="card-compact-name">Bon Aire</p>
+    <p class="card-compact-price">25–40 €</p>
+    <p class="card-compact-tag">Traditional paella · El Palmar · Lunch only · World paella champion</p>
+    <a class="map-link" href="https://maps.app.goo.gl/9oak4r78jRJZSmA89" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">El Graner</p>
+    <p class="card-compact-price">20–35 €</p>
+    <p class="card-compact-tag">Wood-fire paella · El Palmar · Lunch only · Closed Mon &amp; Tue</p>
+    <a class="map-link" href="https://maps.app.goo.gl/V5cBqG2PktZC2M7f7" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">El Sequer de Tonica</p>
+    <p class="card-compact-price">20–35 €</p>
+    <p class="card-compact-tag">Rice fields views · El Palmar · Lunch only · Closed Tue</p>
+    <a class="map-link" href="https://maps.app.goo.gl/Wfdaj3XctjqhVjK37" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">Racó de les Eres</p>
+    <p class="card-compact-price">20–35 €</p>
+    <p class="card-compact-tag">Local &amp; family-run · El Palmar · Lunch only · Closed Wed</p>
+    <a class="map-link" href="https://maps.app.goo.gl/gbivXK8u9CugjvKa7" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+<!-- ══ RESTAURANTS ════════════════════════════════════════════════ -->
+<div class="section-block">
+  <p class="section-label">Section three</p>
+  <h2 class="section-title">Restaurants &amp;<em>bars.</em></h2>
+  <hr class="divider-line">
+</div>
+
+<p class="subcat">Fine dining</p>
+<div class="resto-grid">
+
+  <div class="card-compact card-compact-gold">
+    <p class="card-compact-name">La Salita · Begoña Rodrigo</p>
+    <p class="card-compact-price">80–120 €</p>
+    <p class="card-compact-tag">1 Michelin star · Tasting menu · Lunch &amp; dinner · Closed Sun</p>
+    <a class="map-link" href="https://maps.app.goo.gl/HfqhzuTcFdSzS5iP9" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact card-compact-gold">
+    <p class="card-compact-name">Ricard Camarena Restaurant</p>
+    <p class="card-compact-price">150–200 €</p>
+    <p class="card-compact-tag">2 Michelin stars · Tasting menu · Tue–Sat dinner · Fri–Sat also lunch</p>
+    <a class="map-link" href="https://maps.app.goo.gl/Njb3N2jbJ1h72ngN6" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact card-compact-gold">
+    <p class="card-compact-name">Tavella · Pablo Chirivella</p>
+    <p class="card-compact-price">50–80 €</p>
+    <p class="card-compact-tag">Fine dining · Wood fire · Lunch &amp; dinner · Closed Mon &amp; Sun</p>
+    <a class="map-link" href="https://maps.app.goo.gl/HuP7xZcQBHQaoe3C7" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact card-compact-gold">
+    <p class="card-compact-name">Blanqueries</p>
+    <p class="card-compact-price">35–55 €</p>
+    <p class="card-compact-tag">Michelin recommended · Tasting menu · Lunch &amp; dinner · Closed Mon &amp; Sun</p>
+    <a class="map-link" href="https://maps.app.goo.gl/kia34yuCPsYkXHc16" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+<p class="subcat">Tapas &amp; neighbourhood classics</p>
+<div class="resto-grid">
+
+  <div class="card-compact">
+    <p class="card-compact-name">Bodega Fila El Labrador</p>
+    <p class="card-compact-price">8–18 €</p>
+    <p class="card-compact-tag">Bodega · Wine &amp; conservas · Closed Sun · Cash only</p>
+    <a class="map-link" href="https://maps.app.goo.gl/imdg4xdSee6cd4vx9" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">Zalamero Coquería</p>
+    <p class="card-compact-price">12–22 €</p>
+    <p class="card-compact-tag">Cocas · Valencian · Ruzafa · Dinner &amp; Sat–Sun lunch</p>
+    <a class="map-link" href="https://maps.app.goo.gl/zpCTPiKa4iYPdG9S6" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">La Trinchera</p>
+    <p class="card-compact-price">18–30 €</p>
+    <p class="card-compact-tag">Tapas · L'Eixample · Wed–Sun</p>
+    <a class="map-link" href="https://maps.app.goo.gl/QsqRFNsjZdyVwEH39" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">Bar La Paca</p>
+    <p class="card-compact-price">10–20 €</p>
+    <p class="card-compact-tag">Tapas · Open daily</p>
+    <a class="map-link" href="https://maps.app.goo.gl/4HdaTPkje6JGBVq77" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact">
+    <p class="card-compact-name">La Bodeguilla del Gato</p>
+    <p class="card-compact-price">15–28 €</p>
+    <p class="card-compact-tag">Tapas · Old town · Lunch Wed–Sun · Dinner Mon–Sun</p>
+    <a class="map-link" href="https://maps.app.goo.gl/PNsm9FVpCyxRQxicA" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+<p class="subcat">Seafood &amp; raw bar</p>
+<div class="resto-grid">
+
+  <div class="card-compact" style="grid-column:1/-1;max-width:calc(50% - 4px);">
+    <p class="card-compact-name">Ostras Pedrín</p>
+    <p class="card-compact-price">20–40 €</p>
+    <p class="card-compact-tag">Oysters · Seafood · Old town · Every day (Sun closes 16h)</p>
+    <a class="map-link" href="https://maps.app.goo.gl/cNcwsG5S7BziJTez6" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+
+
+<!-- ══ COCKTAILS ══════════════════════════════════════════════════ -->
+<div class="section-block">
+  <p class="section-label">Section four</p>
+  <h2 class="section-title">Cocktails &amp;<em>sundowners.</em></h2>
+  <hr class="divider-line">
+</div>
+
+<p class="subcat">Rooftop · City centre</p>
+<div class="resto-grid">
+
+  <div class="card-compact card-compact-blue">
+    <p class="card-compact-name">Atenea Sky Rooftop</p>
+    <p class="card-compact-price">12–22 €</p>
+    <p class="card-compact-tag">Rooftop bar · Old town · Every day from 11h</p>
+    <a class="map-link" href="https://maps.app.goo.gl/P9mHJc1VNPwWd2AS9" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact card-compact-blue">
+    <p class="card-compact-name">Only You Hotel · Rooftop</p>
+    <p class="card-compact-price">12–22 €</p>
+    <p class="card-compact-tag">Rooftop bar · Old town · Stylish hotel terrace</p>
+    <a class="map-link" href="https://maps.app.goo.gl/T2NPMApKP1aR714m6" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact card-compact-blue">
+    <p class="card-compact-name">Terraza Àtic</p>
+    <p class="card-compact-price">12–25 €</p>
+    <p class="card-compact-tag">Rooftop terrace · Palau Alameda · Wed–Sun from 13h</p>
+    <a class="map-link" href="https://maps.app.goo.gl/55uL9Fc4qgqLzTCK6" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+<p class="subcat">Cocktail bars · Centre &amp; Ruzafa</p>
+<div class="resto-grid">
+
+  <div class="card-compact card-compact-blue">
+    <p class="card-compact-name">The Jungle</p>
+    <p class="card-compact-price">10–16 €</p>
+    <p class="card-compact-tag">Cocktail bar · L'Eixample · Wed–Sat from 18h</p>
+    <a class="map-link" href="https://maps.app.goo.gl/XnUiK1W2CgbG6TTv9" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact card-compact-blue">
+    <p class="card-compact-name">La Madriguera</p>
+    <p class="card-compact-price">10–15 €</p>
+    <p class="card-compact-tag">Cocktail bar · Ruzafa · Tue–Sat from 18h</p>
+    <a class="map-link" href="https://maps.app.goo.gl/knBvtPPMTwbApuwV6" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+<p class="subcat">Paseo Marítimo · La Malvarrosa</p>
+<div class="resto-grid">
+
+  <div class="card-compact card-compact-bar">
+    <p class="card-compact-name">Destí 56</p>
+    <p class="card-compact-price">10–18 €</p>
+    <p class="card-compact-tag">Beach bar · Paseo de Neptuno · Every day from 12h</p>
+    <a class="map-link" href="https://maps.app.goo.gl/CJ8y8utmSqiEgp4d6" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact card-compact-bar">
+    <p class="card-compact-name">NoBar · Ricard Camarena</p>
+    <p class="card-compact-price">10–20 €</p>
+    <p class="card-compact-tag">Bar · El Cabanyal · Every day from 9:30h</p>
+    <a class="map-link" href="https://maps.app.goo.gl/xw9BDvLNFDJeq3ad6" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+<!-- ══ THINGS TO DO ══════════════════════════════════════════════ -->
+<div class="section-block">
+  <p class="section-label">Section five</p>
+  <h2 class="section-title">Things to do<em>with or without kids.</em></h2>
+  <hr class="divider-line">
+</div>
+
+<!-- HISTORIC CENTRE -->
+<div class="town-header"><span class="town-name">Historic centre</span><span class="town-line"></span></div>
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--taupe)"></div>
+  <div class="visita-body">
+    <p class="visita-name">Old town walk — La Lonja, Mercado Central, Torres de Serranos, Torres de Quart, Cathedral &amp; Miguelete</p>
+    <p class="visita-tag">Cultural · Half day · La Lonja 2 € · Cathedral 5 € · Miguelete 2 € · Torres free</p>
+    <p class="visita-desc">The historic centre is best explored on foot. La Lonja de la Seda is a UNESCO World Heritage Gothic silk exchange. The Mercado Central (open since 1928) is one of Europe's most beautiful food markets. The Torres de Serranos and Torres de Quart are 14th-century city gates. The Cathedral houses what is said to be the Holy Grail — climb the Miguelete bell tower for the best views over the old city rooftops.</p>
+  </div>
+</div>
+<hr class="visita-sep">
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--taupe)"></div>
+  <div class="visita-body">
+    <p class="visita-name">Fundació Bancaja</p>
+    <p class="visita-tag">Art museum · Tue–Sun · 10h–14h &amp; 16:30–20:30 · 5 €</p>
+    <p class="visita-desc">Outstanding temporary exhibitions. Home to one of the best Sorolla collections. A must for art lovers.</p>
+  </div>
+</div>
+<hr class="visita-sep">
+
+<!-- NEIGHBOURHOODS -->
+<div class="town-header"><span class="town-name">Neighbourhoods</span><span class="town-line"></span></div>
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--rust)"></div>
+  <div class="visita-body">
+    <p class="visita-name">El Cabanyal · The fishing district</p>
+    <p class="visita-tag">Neighbourhood walk · Free · Best in the morning</p>
+    <p class="visita-desc">Valencia's historic fishing neighbourhood, a short walk from the beach. Colourful tiled facades, independent cafés, street art and a genuine local atmosphere. One of the most charming corners of the city, increasingly popular but still authentic.</p>
+    <a class="map-link" href="https://spainbyhanne.dk/en/guide-to-el-cabanyal-valencias-charming-and-cool-fishing-district/" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Guide to El Cabanyal</a>
+  </div>
+</div>
+<hr class="visita-sep">
+
+<!-- PARKS -->
+<div class="town-header"><span class="town-name">Parks &amp; outdoors</span><span class="town-line"></span></div>
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--olive)"></div>
+  <div class="visita-body">
+    <p class="visita-name">Jardín del Turia · Bike ride</p>
+    <p class="visita-tag">Park · Free · Open 24h · 9 km through the city</p>
+    <p class="visita-desc">The old riverbed transformed into a 9 km linear park. Hire bikes and ride from the old town to the City of Arts and Sciences — or all the way to the sea. Shaded paths, playgrounds, sports areas. The best free activity in Valencia.</p>
+  </div>
+</div>
+<hr class="visita-sep">
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--olive)"></div>
+  <div class="visita-body">
+    <p class="visita-name">Jardines del Real · Viveros</p>
+    <p class="visita-tag">Park · Free · 7:30h–20:30h · Every day</p>
+    <p class="visita-desc">Valencia's most beautiful formal garden. Fountains, sculptures, tropical birds, peacocks and enormous palm trees. Peaceful and lovely for families.</p>
+  </div>
+</div>
+<hr class="visita-sep">
+
+<!-- WITH KIDS -->
+<div class="town-header"><span class="town-name">Especially with kids</span><span class="town-line"></span></div>
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--blue)"></div>
+  <div class="visita-body">
+    <p class="visita-name">L'Oceanogràfic</p>
+    <p class="visita-tag">Aquarium · 10h–18h (Fri–Sat until 20h) · From 32 €/adult · 24 €/child · Book online</p>
+    <p class="visita-desc">The largest aquarium in Europe. Sharks, beluga whales, penguins, dolphins and a dolphin show. A full half-day. Book tickets online in advance.</p>
+    <a class="map-link" href="https://www.oceanografic.org/en/" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>oceanografic.org</a>
+  </div>
+</div>
+<hr class="visita-sep">
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--blue)"></div>
+  <div class="visita-body">
+    <p class="visita-name">Ciudad de las Artes y las Ciencias</p>
+    <p class="visita-tag">Science museum + IMAX · 10h–19h (Fri–Sat until 21h) · From 8 €</p>
+    <p class="visita-desc">Calatrava's futuristic complex on the old riverbed. Science museum with interactive exhibits and IMAX cinema. Stunning to walk around even from the outside.</p>
+    <a class="map-link" href="https://www.ciudadelasartesylasciencias.com/home/" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>ciudadelasartesylasciencias.com</a>
+  </div>
+</div>
+<hr class="visita-sep">
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--blue)"></div>
+  <div class="visita-body">
+    <p class="visita-name">Bioparc Valencia</p>
+    <p class="visita-tag">Zoo · 10h–20h (Sun until 18h) · ~25 €/adult · ~18 €/child · Book online</p>
+    <p class="visita-desc">One of the best zoos in Europe. Animals in open naturalistic environments — gorillas, rhinos, hippos, white wolves. Plan 3–4 hours.</p>
+    <a class="map-link" href="https://bioparcvalencia.es/en/" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>bioparcvalencia.es</a>
+  </div>
+</div>
+<hr class="visita-sep">
+
+<!-- ALBUFERA -->
+<div class="town-header"><span class="town-name">La Albufera · Not to be missed</span><span class="town-line"></span></div>
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--rust)"></div>
+  <div class="visita-body">
+    <p class="visita-name">La Albufera · Boat trip &amp; paella at El Palmar</p>
+    <p class="visita-tag">Natural park · 20 min from Valencia · Taxi · Car · Bus line 25</p>
+    <p class="visita-desc">A freshwater lagoon surrounded by rice paddies. Take a traditional flat-bottomed boat through the reed beds — the most peaceful thing you will do in Valencia. Then have paella at El Palmar, where the dish was invented. Sunset on the lagoon is extraordinary.</p>
+    <a class="map-link" href="https://visitalbufera.com/en/" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Book boat trips · visitalbufera.com</a>
+  </div>
+</div>
+<hr class="visita-sep">
+
+<!-- HORCHATA -->
+<div class="town-header"><span class="town-name">Horchata</span><span class="town-line"></span></div>
+
+<div class="visita-item">
+  <div class="visita-stripe" style="background:var(--gold)"></div>
+  <div class="visita-body">
+    <p class="visita-name">Tomar una horchata · Els Sarriers</p>
+    <p class="visita-tag">Valencian tradition · Benimaclet · Every day from 11h</p>
+    <p class="visita-desc">Horchata de chufa is a cold, creamy drink made from tiger nuts — refreshing, slightly sweet and completely unique to Valencia. Always served with fartons, a soft pastry for dipping. Order it at Els Sarriers in Benimaclet, the most beloved horchateria among locals. Non-negotiable.</p>
+    <a class="map-link" href="https://maps.app.goo.gl/mP5zUu248Y8msmY68" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+</div>
+
+<!-- ══ LIVE MUSIC ═════════════════════════════════════════════════ -->
+<div class="section-block">
+  <p class="section-label">Section six</p>
+  <h2 class="section-title">Live<em>music.</em></h2>
+  <hr class="divider-line">
+</div>
+
+<div class="resto-grid">
+
+  <div class="card-compact card-compact-blue">
+    <p class="card-compact-name">La Fábrica de Hielo</p>
+    <p class="card-compact-tag">Live music venue · El Cabanyal · Concerts &amp; events</p>
+    <a class="map-link" href="https://maps.app.goo.gl/Q1CWHYtW5XK5jRKa9" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact card-compact-blue">
+    <p class="card-compact-name">Casa de la Mar</p>
+    <p class="card-compact-tag">Live music · Seafront · Concerts &amp; events</p>
+    <a class="map-link" href="https://maps.app.goo.gl/Law5RMkpQvHrJBcC7" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+  <div class="card-compact card-compact-blue" style="grid-column:1/-1;max-width:calc(50% - 4px);">
+    <p class="card-compact-name">Chiringuito Patasur</p>
+    <p class="card-compact-tag">Live music · Chiringuito · Beach atmosphere</p>
+    <a class="map-link" href="https://maps.app.goo.gl/TzPRhK5eChgbuGt37" target="_blank"><svg width="10" height="13" viewBox="0 0 10 13" fill="none"><use href="#pin"/></svg>Google Maps</a>
+  </div>
+
+</div>
+
+<!-- FOOTER -->
+<div class="footer">
+  <p class="footer-title">Valencia.</p>
+  <p class="footer-sub">Comunitat Valenciana · Spain</p>
+</div>
+
+</body>
+</html>
